@@ -244,6 +244,59 @@ a {
   margin-top: 8px;
 }
 
+.feedback-page {
+  width: min(680px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.feedback-page__eyebrow {
+  margin: 0 0 12px;
+  color: #37805d;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.feedback-page__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.feedback-page__description {
+  margin: 16px auto 28px;
+  color: #657064;
+  line-height: 1.7;
+}
+
+.feedback-page__link,
+.feedback-page__button {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #276749;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.feedback-page__link:hover,
+.feedback-page__button:hover {
+  background: #1f553c;
+}
+
+.feedback-page__link:focus-visible,
+.feedback-page__button:focus-visible {
+  outline: 3px solid rgb(55 128 93 / 35%);
+  outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .home-page {
     padding-top: 44px;

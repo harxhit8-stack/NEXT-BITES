@@ -1,10 +1,17 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getRecipe } from "../../data/recipes";
+import { getRecipe, recipes } from "../../data/recipes";
 
 type RecipePageProps = {
   params: Promise<{ id: string }>;
 };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return recipes.map(({ id }) => ({ id }));
+}
 
 export default function RecipePage({ params }: RecipePageProps) {
   return (
@@ -21,14 +28,7 @@ async function RecipeContent({ params }: RecipePageProps) {
   const recipe = getRecipe(id);
 
   if (!recipe) {
-    return (
-      <>
-        <p>We couldn&apos;t find that recipe.</p>
-        <Link className="recipe-detail__back" href="/">
-          Back to all recipes
-        </Link>
-      </>
-    );
+    notFound();
   }
 
   return (
