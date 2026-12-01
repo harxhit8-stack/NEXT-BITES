@@ -1,12 +1,24 @@
-export type Recipe = {
+export type RecipeDifficulty = "Easy" | "Medium" | "Hard";
+
+export interface Ingredient {
+  amount: number | null;
+  unit: string;
+  name: string;
+}
+
+export interface Recipe {
   id: string;
   title: string;
   minutes: number;
   cuisine: string;
+  category: string;
+  difficulty: RecipeDifficulty;
+  popularity: number;
+  servings: number;
   description: string;
-  ingredients: string[];
+  ingredients: Ingredient[];
   steps: string[];
-};
+}
 
 export const recipes: Recipe[] = [
   {
@@ -14,16 +26,20 @@ export const recipes: Recipe[] = [
     title: "Lemon Herb Pasta",
     minutes: 25,
     cuisine: "Italian",
+    category: "Pasta",
+    difficulty: "Easy",
+    popularity: 96,
+    servings: 2,
     description:
       "A bright, simple pasta tossed with fresh herbs, lemon, and parmesan.",
     ingredients: [
-      "12 oz pasta",
-      "2 tbsp olive oil",
-      "2 cloves garlic, minced",
-      "1 lemon, zested and juiced",
-      "1/3 cup grated parmesan",
-      "1/4 cup chopped fresh parsley",
-      "Salt and black pepper",
+      { amount: 12, unit: "oz", name: "pasta" },
+      { amount: 2, unit: "tbsp", name: "olive oil" },
+      { amount: 2, unit: "cloves", name: "garlic, minced" },
+      { amount: 1, unit: "", name: "lemon, zested and juiced" },
+      { amount: 0.33, unit: "cup", name: "grated parmesan" },
+      { amount: 0.25, unit: "cup", name: "chopped fresh parsley" },
+      { amount: null, unit: "to taste", name: "salt and black pepper" },
     ],
     steps: [
       "Cook the pasta in salted water according to the package directions. Reserve 1/2 cup of pasta water, then drain.",
@@ -37,17 +53,21 @@ export const recipes: Recipe[] = [
     title: "Cozy Chickpea Curry",
     minutes: 35,
     cuisine: "Indian",
+    category: "Curry",
+    difficulty: "Easy",
+    popularity: 92,
+    servings: 4,
     description:
       "Tender chickpeas simmered in a warmly spiced tomato and coconut sauce.",
     ingredients: [
-      "2 cans chickpeas, drained and rinsed",
-      "1 tbsp vegetable oil",
-      "1 yellow onion, diced",
-      "2 cloves garlic, minced",
-      "1 tbsp curry powder",
-      "1 can (14 oz) crushed tomatoes",
-      "1 can (13.5 oz) coconut milk",
-      "Salt and chopped cilantro",
+      { amount: 2, unit: "cans", name: "chickpeas, drained and rinsed" },
+      { amount: 1, unit: "tbsp", name: "vegetable oil" },
+      { amount: 1, unit: "", name: "yellow onion, diced" },
+      { amount: 2, unit: "cloves", name: "garlic, minced" },
+      { amount: 1, unit: "tbsp", name: "curry powder" },
+      { amount: 1, unit: "can (14 oz)", name: "crushed tomatoes" },
+      { amount: 1, unit: "can (13.5 oz)", name: "coconut milk" },
+      { amount: null, unit: "to taste", name: "salt and chopped cilantro" },
     ],
     steps: [
       "Heat the oil in a large pot over medium heat. Add the onion and cook until softened, about 5 minutes.",
@@ -61,17 +81,21 @@ export const recipes: Recipe[] = [
     title: "Roasted Vegetable Tacos",
     minutes: 30,
     cuisine: "Mexican",
+    category: "Tacos",
+    difficulty: "Medium",
+    popularity: 88,
+    servings: 4,
     description:
       "Colorful roasted vegetables tucked into warm tortillas with a zesty topping.",
     ingredients: [
-      "1 red bell pepper, sliced",
-      "1 zucchini, sliced",
-      "1 red onion, sliced",
-      "1 tbsp olive oil",
-      "1 tsp ground cumin",
-      "8 small corn tortillas",
-      "1 avocado, sliced",
-      "Lime wedges and chopped cilantro",
+      { amount: 1, unit: "", name: "red bell pepper, sliced" },
+      { amount: 1, unit: "", name: "zucchini, sliced" },
+      { amount: 1, unit: "", name: "red onion, sliced" },
+      { amount: 1, unit: "tbsp", name: "olive oil" },
+      { amount: 1, unit: "tsp", name: "ground cumin" },
+      { amount: 8, unit: "", name: "small corn tortillas" },
+      { amount: 1, unit: "", name: "avocado, sliced" },
+      { amount: null, unit: "to taste", name: "lime wedges and chopped cilantro" },
     ],
     steps: [
       "Heat the oven to 425 degrees F (220 degrees C). Toss the pepper, zucchini, and onion with olive oil and cumin.",
@@ -85,17 +109,21 @@ export const recipes: Recipe[] = [
     title: "Miso Salmon Bowl",
     minutes: 40,
     cuisine: "Japanese",
+    category: "Seafood",
+    difficulty: "Hard",
+    popularity: 94,
+    servings: 4,
     description:
       "Savory miso-glazed salmon served with fluffy rice and crisp vegetables.",
     ingredients: [
-      "4 salmon fillets",
-      "2 tbsp white miso",
-      "1 tbsp soy sauce",
-      "1 tbsp honey",
-      "1 cup uncooked rice",
-      "1 cucumber, thinly sliced",
-      "1 cup shelled edamame",
-      "1 tsp sesame seeds",
+      { amount: 4, unit: "", name: "salmon fillets" },
+      { amount: 2, unit: "tbsp", name: "white miso" },
+      { amount: 1, unit: "tbsp", name: "soy sauce" },
+      { amount: 1, unit: "tbsp", name: "honey" },
+      { amount: 1, unit: "cup", name: "uncooked rice" },
+      { amount: 1, unit: "", name: "cucumber, thinly sliced" },
+      { amount: 1, unit: "cup", name: "shelled edamame" },
+      { amount: 1, unit: "tsp", name: "sesame seeds" },
     ],
     steps: [
       "Cook the rice according to the package directions.",

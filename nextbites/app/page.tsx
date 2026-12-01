@@ -10,6 +10,7 @@ export default function HomePage() {
         Explore approachable recipes from around the world, ready for your
         everyday table.
       </p>
+      <p className="home-page__count">{recipes.length} recipes to inspire your next meal</p>
       <RecipeGrid recipes={recipes} />
     </main>
   );

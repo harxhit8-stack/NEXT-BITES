@@ -1,5 +1,6 @@
-import Link from "next/link";
 import type { Recipe } from "../data/recipes";
+import FavoriteButton from "./FavoriteButton";
+import Link from "next/link";
 
 type RecipeCardProps = {
   recipe: Recipe;
@@ -7,15 +8,20 @@ type RecipeCardProps = {
 
 export default function RecipeCard({ recipe }: RecipeCardProps) {
   return (
-    <Link className="recipe-card-link" href={`/recipe/${recipe.id}`}>
-      <article className="recipe-card">
+    <article className="recipe-card">
+      <div className="recipe-card__topline">
         <div className="recipe-card__meta">
           <span className="recipe-card__cuisine">{recipe.cuisine}</span>
           <span>{recipe.minutes} min</span>
         </div>
+        <FavoriteButton recipeId={recipe.id} recipeTitle={recipe.title} />
+      </div>
+      <p className="recipe-card__category">{recipe.category} · {recipe.difficulty}</p>
+      <Link className="recipe-card-link" href={`/recipe/${recipe.id}`}>
         <h2 className="recipe-card__title">{recipe.title}</h2>
         <p className="recipe-card__description">{recipe.description}</p>
-      </article>
-    </Link>
+        <span className="recipe-card__cook-link">View recipe <span aria-hidden="true">→</span></span>
+      </Link>
+    </article>
   );
 }

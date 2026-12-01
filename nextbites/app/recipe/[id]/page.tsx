@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getRecipe, recipes } from "../../data/recipes";
+import FavoriteButton from "../../components/FavoriteButton";
+import CookingMode from "../../components/CookingMode";
 
 type RecipePageProps = {
   params: Promise<{ id: string }>;
@@ -40,24 +42,18 @@ async function RecipeContent({ params }: RecipePageProps) {
         <p className="recipe-detail__cuisine">{recipe.cuisine}</p>
         <h1 className="recipe-detail__title">{recipe.title}</h1>
         <p className="recipe-detail__description">{recipe.description}</p>
-        <p className="recipe-detail__time">Ready in {recipe.minutes} minutes</p>
+        <div className="recipe-detail__summary">
+          <p className="recipe-detail__time">
+            Ready in {recipe.minutes} minutes · {recipe.difficulty}
+          </p>
+          <FavoriteButton recipeId={recipe.id} recipeTitle={recipe.title} />
+        </div>
       </header>
-      <section className="recipe-detail__section">
-        <h2>Ingredients</h2>
-        <ul className="recipe-detail__list">
-          {recipe.ingredients.map((ingredient) => (
-            <li key={ingredient}>{ingredient}</li>
-          ))}
-        </ul>
-      </section>
-      <section className="recipe-detail__section">
-        <h2>Steps</h2>
-        <ol className="recipe-detail__list">
-          {recipe.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      </section>
+      <CookingMode
+        ingredients={recipe.ingredients}
+        steps={recipe.steps}
+        baseServings={recipe.servings}
+      />
     </>
   );
 }
